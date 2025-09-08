@@ -1,0 +1,24 @@
+# Compiled object files
+*.o
+
+# Executable files
+push_swap
+checker
+a.out
+
+# Libft compiled files (if you reuse libft as submodule or inside project)
+libft/*.o
+libft/*.a
+
+# Backup / temp files
+*~
+*.swp
+.DS_Store
+
+# If you're using VSCode
+.vscode/
+
+# If you accidentally created __pycache__ or Python files (some people use scripts)
+__pycache__/
+*.pyc
+
