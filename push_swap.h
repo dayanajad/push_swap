@@ -6,7 +6,7 @@
 /*   By: dbinti-m <dbinti-m@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:10:31 by dbinti-m          #+#    #+#             */
-/*   Updated: 2025/09/09 01:21:40 by dbinti-m         ###   ########.fr       */
+/*   Updated: 2025/09/09 02:53:24 by dbinti-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ int		parse_args(int ac, char **av, t_stack **a);
 
 /* parse_utils.c */
 void	free_split(char **arr);
-int		is_number(char *s);
+int		is_number(char *str);
 long	ft_atol(const char *str);
-int		has_duplicates(t_stack *a, int n);
+int		stack_contains_duplicates(t_stack *stack);
 
 /* indexing.c */
 void	index_stack(t_stack *a);

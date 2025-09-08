@@ -6,7 +6,7 @@
 /*   By: dbinti-m <dbinti-m@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:09:00 by dbinti-m          #+#    #+#             */
-/*   Updated: 2025/09/09 01:09:57 by dbinti-m         ###   ########.fr       */
+/*   Updated: 2025/09/09 03:12:36 by dbinti-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,9 @@ static void	choose_sort_algorithm(t_stack **a, t_stack **b)
 	size = stack_size(*a);
 	if (!is_sorted(*a))
 	{
-		if (size <= 3)
+		if (size == 2)
+			sa(a);
+		else if (size == 3)
 			sort_three(a);
 		else if (size <= 5)
 			sort_five(a, b);
@@ -37,7 +39,7 @@ int	main(int ac, char **av)
 	b = NULL;
 	if (ac < 2)
 		return (0);
-	if (!parse_args(ac, av, &a))
+	if (!parse_args(ac, av, &a) || stack_contains_duplicates(a))
 	{
 		write(2, "Error\n", 6);
 		free_stack(&a);

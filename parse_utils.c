@@ -6,7 +6,7 @@
 /*   By: dbinti-m <dbinti-m@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 01:24:58 by dbinti-m          #+#    #+#             */
-/*   Updated: 2025/09/09 01:25:07 by dbinti-m         ###   ########.fr       */
+/*   Updated: 2025/09/09 03:09:19 by dbinti-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,20 @@ void	free_split(char **arr)
 	free(arr);
 }
 
-int	is_number(char *s)
+int	is_number(char *str)
 {
 	int	i;
 
-	if (!s || s[0] == '\0')
+	if (str == NULL || str[0] == '\0')
 		return (0);
 	i = 0;
-	if (s[i] == '-' || s[i] == '+')
+	if (str[i] == '-' || str[i] == '+')
 		i++;
-	if (s[i] == '\0')
+	if (str[i] == '\0')
 		return (0);
-	while (s[i])
+	while (str[i])
 	{
-		if (!ft_isdigit(s[i]))
+		if (!ft_isdigit(str[i]))
 			return (0);
 		i++;
 	}
@@ -70,13 +70,22 @@ long	ft_atol(const char *str)
 	return (result * sign);
 }
 
-int	has_duplicates(t_stack *a, int n)
+int	stack_contains_duplicates(t_stack *stack)
 {
-	while (a)
+	t_stack	*current;
+	t_stack	*runner;
+
+	current = stack;
+	while (current)
 	{
-		if (a->value == n)
-			return (1);
-		a = a->next;
+		runner = current->next;
+		while (runner)
+		{
+			if (current->value == runner->value)
+				return (1);
+			runner = runner->next;
+		}
+		current = current->next;
 	}
 	return (0);
 }

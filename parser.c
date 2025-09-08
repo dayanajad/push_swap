@@ -6,7 +6,7 @@
 /*   By: dbinti-m <dbinti-m@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 00:57:33 by dbinti-m          #+#    #+#             */
-/*   Updated: 2025/09/09 00:58:30 by dbinti-m         ###   ########.fr       */
+/*   Updated: 2025/09/09 03:13:38 by dbinti-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,6 @@ static int	validate_and_add(t_stack **a, char *num_str)
 	n = ft_atol(num_str);
 	if (n < INT_MIN || n > INT_MAX)
 		return (0);
-	if (has_duplicates(*a, (int)n))
-		return (0);
 	add_back(a, new_node((int)n));
 	return (1);
 }
@@ -32,18 +30,24 @@ static int	parse_split_string(char *arg_str, t_stack **a)
 	char	**numbers;
 	int		i;
 
-	i = 0;
+	if (arg_str[0] == '\0')
+		return (0);
 	numbers = ft_split(arg_str, ' ');
 	if (!numbers)
 		return (0);
+	if (numbers[0] == NULL)
+	{
+		free_split(numbers);
+		return (0);
+	}
+	i = 0;
 	while (numbers[i])
 	{
-		if (!validate_and_add(a, numbers[i]))
+		if (!validate_and_add(a, numbers[i++]))
 		{
 			free_split(numbers);
 			return (0);
 		}
-		i++;
 	}
 	free_split(numbers);
 	return (1);
@@ -72,6 +76,8 @@ int	parse_args(int ac, char **av, t_stack **a)
 		success = parse_split_string(av[1], a);
 	else
 		success = parse_vector_args(ac, av, a);
+	if (success && stack_size(*a) == 0)
+		return (0);
 	if (!success)
 		return (0);
 	index_stack(*a);
