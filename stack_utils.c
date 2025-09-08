@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dbinti-m <dbinti-m@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/09 00:35:20 by dbinti-m          #+#    #+#             */
+/*   Updated: 2025/09/09 00:38:10 by dbinti-m         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack	*new_node(int value)
@@ -34,8 +46,9 @@ void	add_back(t_stack **stack, t_stack *new)
 
 int	stack_size(t_stack *stack)
 {
-	int	i = 0;
+	int	i;
 
+	i = 0;
 	while (stack)
 	{
 		i++;
@@ -66,4 +79,3 @@ void	free_stack(t_stack **stack)
 		*stack = tmp;
 	}
 }
-

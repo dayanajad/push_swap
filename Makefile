@@ -3,13 +3,24 @@ BONUS = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Ilibft
 
-SRCS = push_swap.c parsing.c indexing.c operations.c operations2.c \
-       operations3.c stack_utils.c sort_small.c sort_turk.c cost.c algo_utils.c
+# Source files grouped by functionality
+CORE_SRCS = push_swap.c
+PARSING_SRCS = parser.c parse_utils.c
+STACK_SRCS = stack_utils.c indexing.c
+OPERATIONS_SRCS = swap_operations.c push_operations.c \
+                  rotate_operations.c reverse_rotate_operations.c
+SORTING_SRCS = sort_small.c sort_turk.c
+ALGO_SRCS = move_cost.c move_execute.c algo_utils.c cost.c
+
+# Combine all source files
+SRCS = $(CORE_SRCS) $(PARSING_SRCS) $(STACK_SRCS) $(OPERATIONS_SRCS) \
+       $(SORTING_SRCS) $(ALGO_SRCS)
 
 OBJS = $(SRCS:.c=.o)
 
-BONUS_SRCS = checker.c parsing.c indexing.c operations.c operations2.c \
-             operations3.c stack_utils.c sort_small.c sort_turk.c cost.c algo_utils.c
+# Note: Update BONUS_SRCS with the correct files for your checker
+BONUS_SRCS = checker.c $(PARSING_SRCS) $(STACK_SRCS) $(OPERATIONS_SRCS) \
+             $(SORTING_SRCS) $(ALGO_SRCS)
 
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
@@ -49,4 +60,3 @@ test: all bonus
 	fi
 
 .PHONY: all clean fclean re bonus checker test
-
